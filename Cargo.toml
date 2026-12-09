@@ -1,0 +1,26 @@
+[package]
+name = "fastsh-mac"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT"
+description = "Fast macOS-native MCP server for AI coding agents: parallel run_batch, smart_digest web distiller, outline/slice/search"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+htmd = "0.2"
+ignore = "0.4"
+parking_lot = "0.12"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli", "deflate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "sync", "io-std", "io-util"] }
+url = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
